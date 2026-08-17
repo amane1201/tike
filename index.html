@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ドッキリ画像メーカー</title>
+<meta name="description" content="券面の文字を書きかえて保存できる、ブラウザ完結のツール。">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">🎫</span>
+    <div class="brand-text">
+      <h1>ドッキリ画像メーカー</h1>
+      <p>文字を入れて保存する</p>
+    </div>
+  </div>
+  <div class="topbar-actions">
+    <button type="button" id="btn-reset" class="btn ghost">内容をリセット</button>
+    <button type="button" id="btn-copy" class="btn ghost">コピー</button>
+    <button type="button" id="btn-save" class="btn primary">PNG保存</button>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="stage" id="stage">
+    <div class="notice" id="notice" hidden>
+      <div class="dz-icon">📂</div>
+      <p class="dz-title">券面の画像が見つかりません</p>
+      <p class="dz-sub">
+        ぴあ <code>image/ticket.png</code>／イープラス <code>image/eplus.png</code><br>
+        ローチケ <code>image/lawson.png</code>　どれか1つでも動きます
+      </p>
+    </div>
+    <div class="canvas-wrap" id="canvas-wrap" hidden>
+      <canvas id="scene"></canvas>
+    </div>
+  </section>
+
+  <aside class="panel">
+    <div class="box">
+      <h2 class="sec-title">券面</h2>
+      <div class="seg wide" id="tpl"></div>
+    </div>
+
+    <div class="box" id="opt-box" hidden>
+      <h2 class="sec-title">設定</h2>
+      <div class="opts" id="options"></div>
+    </div>
+
+    <div class="box" id="photo-box" hidden>
+      <h2 class="sec-title">写真</h2>
+      <div class="opts" id="photos"></div>
+      <p class="hint">券面の画像エリアに手持ちの写真をはめられます。</p>
+    </div>
+
+    <div class="box">
+      <h2 class="sec-title">文字</h2>
+      <div class="form" id="form"></div>
+    </div>
+
+    <p class="foot">
+      入れた内容はこのブラウザに保存され、次に開いても続きから編集できます。<br>
+      画像はどこにも送信されません。友達を驚かせる用に。実在のサービスの画面として第三者に見せるのはやめましょう。
+    </p>
+  </aside>
+</main>
+
+<div class="picking-bar" id="pill" hidden></div>
+<input type="file" id="photo-file" accept="image/*" hidden>
+<script src="app.js"></script>
+</body>
+</html>
